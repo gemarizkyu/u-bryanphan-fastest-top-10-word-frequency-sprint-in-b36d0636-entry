@@ -5,8 +5,16 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 // buffer, so duplicate words never allocate a string. Candidates in a
 // slot are always compared byte for byte, so hash collisions between
 // different words can never merge their counts.
-const name = readdirSync('/input').find((f) => f.endsWith('.in'));
-const buf = readFileSync('/input/' + name);
+let inDir = '/input', outDir = '/output', files;
+try {
+  files = readdirSync(inDir);
+} catch {
+  inDir = 'input';
+  outDir = 'output';
+  files = readdirSync(inDir);
+}
+const name = files.find((f) => f.endsWith('.in'));
+const buf = readFileSync(inDir + '/' + name);
 const n = buf.length;
 
 let cap = 1024;
@@ -119,4 +127,4 @@ let out = '';
 for (let t = 0; t < topN; t++) {
   out += buf.toString('latin1', topS[t], topS[t] + topL[t]) + ' ' + topC[t] + '\n';
 }
-writeFileSync('/output/' + name.slice(0, -3) + '.out', out);
+writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', out);
